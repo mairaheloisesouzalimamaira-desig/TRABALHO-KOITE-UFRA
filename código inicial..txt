@@ -1,0 +1,69 @@
+ código inicial, com a criaçã do o=botão e o direcionamento para a nova página.
+from flask import Flask, render_template_string
+
+app = Flask(__name__)
+
+@app.route("/")
+def inicio():
+    return render_template_string("""
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <title> Sistema de Saúde.com</title>
+
+        <style>
+
+
+                text-align: center;
+            }
+
+            h1 {
+                color: #2c3e50;
+            }
+
+            button {
+                background-color: #3498db;
+                color: white;
+                padding: 10px;
+                border: none;
+                border-radius: 8px;
+                cursor: pointer;
+            }
+
+            button:hover {
+                background-color: #2980b9;
+            }
+        </style>
+
+    </head>
+    <body>
+        <h1> Bem-vindo (a)!</h1>
+        <p> Vamos iniciar seu cadastro, no sitemas de saúde?</p>
+
+        <br>
+
+        <button onclick="window.location.href='/cadastro'">
+            Clique aqui
+        </button>
+
+    </body>
+    </html>
+    """)
+
+# NOVA PÁGINA (adicionada, sem mexer na anterior)
+@app.route("/cadastro")
+def cadastro():
+    return render_template_string("""
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <title>Cadastro</title>
+    </head>
+    <body style="text-align:center; font-family: Arial;">
+        <h1>Página de Cadastro</h1>
+        <p>Aqui você pode iniciar seu cadastro no sistema de saúde.</p>
+    </body>
+    </html>
+    """)
+
+app.run(debug=True)
